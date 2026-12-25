@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: raw_marketing
+    schema: raw_marketing
+    tables:
+      - name: google_ads
+      - name: meta_ads
+      - name: hubspot_contacts
+      - name: hubspot_deals

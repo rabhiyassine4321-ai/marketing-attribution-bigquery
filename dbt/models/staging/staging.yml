@@ -1,0 +1,26 @@
+version: 2
+models:
+  - name: stg_ad_spend
+    columns:
+      - name: spend_date
+        data_tests: [not_null]
+      - name: campaign
+        data_tests: [not_null]
+      - name: spend
+        data_tests: [not_null]
+  - name: stg_contacts
+    columns:
+      - name: contact_id
+        data_tests: [unique, not_null]
+  - name: stg_deals
+    columns:
+      - name: deal_id
+        data_tests: [unique, not_null]
+      - name: contact_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_contacts'), field: contact_id}
+      - name: deal_stage
+        data_tests:
+          - accepted_values:
+              arguments: {values: [open, closedwon, closedlost]}

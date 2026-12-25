@@ -1,0 +1,13 @@
+name: marketing_attribution
+version: "1.0.0"
+profile: marketing_attribution
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  marketing_attribution:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

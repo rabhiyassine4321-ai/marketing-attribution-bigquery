@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: int_contact_attribution
+    description: Each contact linked to one campaign, by first touch and by last touch.
+  - name: fct_won_deals
+    description: Won deals with the campaign that receives the credit.
+    columns:
+      - name: close_date
+        data_tests: [not_null]
+  - name: mart_campaign_performance
+    description: Monthly spend, leads, customers, revenue, CAC and ROAS by campaign.
+    columns:
+      - name: month
+        data_tests: [not_null]
+      - name: channel
+        data_tests:
+          - accepted_values:
+              arguments: {values: [google, meta, unattributed]}

@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+data/
+*.duckdb
+*.duckdb.wal
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+logs/
+# Never commit Google credentials
+*credentials*.json
+*service-account*.json
